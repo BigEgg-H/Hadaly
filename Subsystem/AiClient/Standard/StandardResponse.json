@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "required": ["id", "created", "model", "choices"],
+  "properties": {
+    "id": {"type": "string"},
+    "object": {"type": "string"},
+    "created": {"type": "integer"},
+    "model": {"type": "string"},
+    "choices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "index": {"type": "integer"},
+          "message": {"$ref": "#/definitions/message"}, 
+          "delta": {"$ref": "#/definitions/message"}, 
+          "logprobs": {"type": ["object", "null"]},
+          "finish_reason": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "prompt_tokens": {"type": "integer"},
+        "completion_tokens": {"type": "integer"},
+        "total_tokens": {"type": "integer"}
+      }
+    },
+    "system_fingerprint": {"type": "string"},
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {"type": "string"},
+        "message": {"type": "string"}
+      }
+    },
+    "extra": {"type": "object"}
+  },
+  "definitions": {
+    "message": {
+      "type": "object",
+      "properties": {
+        "role": {"type": "string"},
+        "content": {"type": ["string", "null"]},
+        "tool_calls": {"type": "array"},
+        "function_call": {"type": "object"} 
+      }
+    }
+  }
+}
